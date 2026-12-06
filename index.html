@@ -80,7 +80,7 @@
 </marquee> 
 <div id="dh">
      
-     <p id="jour">aujour</p> <p id="mois"></p> <p id="annee"></p><br>
+     <p id="dt"></p> <br>
      <P id="heure">00</P> 
 <P id="minutes">00</P>
 <P id="secondes">00</P> </div>  
@@ -188,19 +188,18 @@
           setInterval((restart) => {
 
      const maintenant = new Date ();
-     const annee = document.getElementById('annee')
+     const date = document.getElementById('dt')
      const h = document.getElementById('heure')
      const M = document.getElementById('minutes')
      const s = document.getElementById('secondes')
-     const jour = document.getElementById('jour')
-     const mois = document.getElementById('mois')
+   
 
           annee.textContent = maintenant.getFullYear() + "  "
           jour.textContent = "Date: " + "0" + maintenant.getDate() + "/"
           mois.textContent = maintenant.getMonth() + 1  + "/"
           h.textContent = String(maintenant.getHours()).padStart(2, '0') + ":"
           M.textContent = String(maintenant.getMinutes()).padStart(2, '0') + ":"
-
+          date.textContent = maintenant.toLocalString("fr-EUR")
 
           s.textContent = String(maintenant.getSeconds()).padStart(2, '0')
      
