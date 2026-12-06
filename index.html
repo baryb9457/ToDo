@@ -64,15 +64,19 @@
                 to{width: 60%;} from{width: 0%;}
                 
             }
-            
+
 
             #dh{
                display: flex; width:90%;  height: 40px;;
                justify-content: center; align-items: center;
                font-size: larger; gap: 2px ;
-                font-style: italic;
             }
 
+            #heure, #secondes, #minutes, #date{
+                color: whitesmoke;
+                position: static;
+                
+            }
     </style>
 
     <nav>
@@ -80,7 +84,7 @@
 </marquee> 
 <div id="dh">
      
-     <p id="dt"></p> <br>
+     <p id="date">DATE</p> </p><br>
      <P id="heure">00</P> 
 <P id="minutes">00</P>
 <P id="secondes">00</P> </div>  
@@ -188,18 +192,17 @@
           setInterval((restart) => {
 
      const maintenant = new Date ();
-     const date = document.getElementById('dt')
+     const dt = document.getElementById('date')
      const h = document.getElementById('heure')
      const M = document.getElementById('minutes')
      const s = document.getElementById('secondes')
-   
+     
 
-          annee.textContent = maintenant.getFullYear() + "  "
-          jour.textContent = "Date: " + "0" + maintenant.getDate() + "/"
-          mois.textContent = maintenant.getMonth() + 1  + "/"
+         
+          dt.textContent = "Date: " + maintenant.toLocaleDateString("fr")
           h.textContent = String(maintenant.getHours()).padStart(2, '0') + ":"
           M.textContent = String(maintenant.getMinutes()).padStart(2, '0') + ":"
-          date.textContent = maintenant.toLocalString("fr-EUR")
+
 
           s.textContent = String(maintenant.getSeconds()).padStart(2, '0')
      
