@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name ="author" content="KAM">
+    <title>habits</title>
+ 
+    <style>
+        *{
+            margin: 0; padding: 0; box-sizing: border-box;
+        }
+        body{display: grid; width: 100vw; overflow: hidden;}
+        nav{ background: skyblue ; width: 100%; height: 150px; display: flex; justify-content: space-evenly; }
+        ul{display: flex; width: 100%; height: 100%; justify-content: space-evenly; place-items: center; }
+        .MeGol{width: 100%; height: auto; font-size: larger; }
+        main{width: 100%; height: 670px;}
+        button{width: 150px; height: auto; border-radius: 20%;  font-size: large; border:none;  position: relative; }
+        dialog{width: 100%; height: 100%; display: block; background-color: skyblue; opacity: 80%;}
+        form{display: inline; width: 100%; height: 50%; line-height: 10;}
+        input{width: 70%; border-radius: 5px; height: 3%; }
+        input::before{content: ""; border-color: white; font-size: large; font-style: oblique; }
+        input::focus{border-color: white; }
+        label{font-size: large; margin-left: 5px;}
+        label::first-letter{
+            color: red;
+        }
+        progress{width: 70%; height: 20%;}
+        #itemsParent{width: 100%; height: 100%;  display: inline; background-color: rgb(153, 185, 185);}
+
+     
+        button::before{
+            content: "";
+            width: auto;
+            height: auto;
+            background-color: teal;
+            inset:0%;
+            position: absolute;
+            z-index: -1;
+            border-radius: 20%;
+        }
+        button:hover{ animation: btan 2s linear; animation-duration: 0.3ms  ease; background-position: left;  inset: 0%; z-index: 1; text-decoration: underline; font-style: oblique;}
+
+       @keyframes btan {
+        0%{
+            background-position: -20%;
+            background-position: -100%;
+        } 50%{
+            background-position: 0%;
+        } 100%{
+            background-position: 100%;
+        }
+       }
+
+
+
+
+        footer{ background-color: whitesmoke; display: flex; width: 100%; height: 90px; justify-content: center; align-items: center;   }
+        
+        .TheyLi{
+            padding-left: 3%; width: 60%; height: auto;  margin: 5%; background-color: lightgrey;  }
+
+            @keyframes anl {
+                to{width: 60%;} from{width: 0%;}
+                
+            }
+
+
+            #dh{
+               display: flex; width:90%;  height: 40px;;
+               justify-content: center; align-items: center;
+               font-size: larger; gap: 2px ;
+            }
+
+    </style>
+
+    <nav>
+        <marquee behavior="TO" direction="top" style="text-align:  center;">  <p>Thank to respect your propos🙂</p>
+</marquee> 
+<div id="dh">
+     
+     <p id="jour">aujour</p> <p id="mois"></p> <p id="annee"></p><br>
+     <P id="heure">00</P> 
+<P id="minutes">00</P>
+<P id="secondes">00</P> </div>  
+        <ul><p class="MeGol" >Me Gol</p>  <button id="openModal">Open gols</button> </ul> 
+        <ul>
+            <label for="progress" style="font-size: larger;"> Niveau :</label>
+            <progress id="userValue" max="100"  min="0" value=""></progress>
+        </ul>
+    </nav>
+</head>
+<body>
+    <main class="container">
+        <!-- input objects of users -->
+         <dialog id="Dialog" >
+            <form action="poste">
+                    <label for="label">Liste 1:</label>
+                    <input type="text" name="label" class="ob"><br>
+
+                    <label for="label">Liste 2:</label>
+                    <input type="text" name="objects2" class="ob"><br>
+
+                    <label for="label">Liste 3:</label>
+                    <input type="text" name="objects2" class="ob"><br>
+
+                    <label for="label">Liste 4:</label>
+                    <input type="text" name="objects3" class="ob">
+            </form> <br>
+            <button type="submit" id="aIu"> Add a gols</button>
+
+         </dialog>
+
+        <button id="DeletteGol" type ="reset" style="width: fit-content; float: right; margin-right: 5%; margin-top: 1%; "  >Delette programme</button> <br>
+
+                 <div class="zoneListe" id="itemsParent" > </div> 
+
+    </main>
+
+   
+
+    <footer>CopyRight@KAM-061226</footer>
+
+
+    <script>
+        const Dialog = document.getElementById('Dialog')//block dialog
+        const BtShowDialog = document.getElementById('openModal') 
+        const BtDeleteDialog = document.getElementById('DeletteGol')
+        const userInputs = document.querySelectorAll('.ob') // entre de listes
+        const AddUserGols = document.getElementById('aIu') // button d'ajout de listes
+        let valListe = document.getElementById('itemsParent') // valeur de lise sorti
+        let userProgress = document.getElementById('userValue')
+        
+        const storageKey = 'goals';
+
+        // récupérations des objetifs ou sinon un noveau tableau vide
+        let goals = JSON.parse(localStorage.getItem(storageKey) || '[]')
+
+        function  displayGoals() {
+            valListe.replaceChildren()
+
+            goals.forEach(goal => {
+                const li  = document.createElement('li');
+                li.textContent = goal;
+                valListe.appendChild(li)
+               li.classList.add('TheyLi');
+
+              return
+            })
+            
+
+            userProgress.value = Math.min(goals.length, 4) * 25;
+
+        }
+        displayGoals();
+
+        AddUserGols.addEventListener('click', () => {
+            userInputs.forEach((inputVlOfUser) => {
+                const goal = inputVlOfUser.value.trim();
+                if(goal !== '') {
+                    goals.push(goal)
+                    inputVlOfUser.value =''
+                }
+
+                
+            })
+            localStorage.setItem(storageKey, JSON.stringify(goals))
+            displayGoals()
+            Dialog.style.display = 'none'
+        })
+
+        BtDeleteDialog.addEventListener('click',  () => {
+            goals = []
+            localStorage.removeItem(storageKey)
+            displayGoals()
+        })
+
+
+       BtShowDialog.addEventListener('click',  () => {
+        Dialog.style.display = Dialog.style.display === "none"? "block" : "none"
+       });
+
+
+       
+
+     
+          setInterval((restart) => {
+
+     const maintenant = new Date ();
+     const annee = document.getElementById('annee')
+     const h = document.getElementById('heure')
+     const M = document.getElementById('minutes')
+     const s = document.getElementById('secondes')
+     const jour = document.getElementById('jour')
+     const mois = document.getElementById('mois')
+
+          annee.textContent = maintenant.getFullYear() + "  "
+          jour.textContent = "Date: " + "0" + maintenant.getDate() + "/"
+          mois.textContent = maintenant.getMonth()  + "/"
+          h.textContent = String(maintenant.getHours()).padStart(2, '0') + ":"
+          M.textContent = String(maintenant.getMinutes()).padStart(2, '0') + ":"
+
+
+          s.textContent = String(maintenant.getSeconds()).padStart(2, '0')
+     
+               
+          }, 1000);
+
+        </script>
+</body>
+</html>
